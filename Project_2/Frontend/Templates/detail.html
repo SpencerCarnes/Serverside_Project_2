@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ creature.name }} – D&amp;D Creatures{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ creature.name }}</h1>
+    {% if creature.photo %}
+    <p><img src="{{ creature.photo }}" alt="{{ creature.name }}" style="max-width:200px;border-radius:8px;"></p>
+    {% endif %}
+    <p><strong>Size:</strong> {{ creature.size }} · <strong>Type:</strong> {{ creature.creature_type }}</p>
+    <p><strong>AC:</strong> {{ creature.armor_class }} · <strong>HP:</strong> {{ creature.hit_points }} ·
+        <strong>Speed:</strong> {{ creature.speed }}
+    </p>
+
+    <h3>Ability Scores</h3>
+    <p>
+        STR {{ creature.ability_scores.str }} ·
+        DEX {{ creature.ability_scores.dex }} ·
+        CON {{ creature.ability_scores.con }} ·
+        INT {{ creature.ability_scores['int'] }} ·
+        WIS {{ creature.ability_scores.wis }} ·
+        CHA {{ creature.ability_scores.cha }}
+    </p>
+
+    {% if creature.resistances %}<p><strong>Resistances:</strong> {{ creature.resistances }}</p>{% endif %}
+    {% if creature.vulnerabilities %}<p><strong>Vulnerabilities:</strong> {{ creature.vulnerabilities }}</p>{% endif %}
+    {% if creature.immunities %}<p><strong>Immunities:</strong> {{ creature.immunities }}</p>{% endif %}
+
+    <h3>Actions</h3>
+    <pre style="white-space:pre-wrap;background:#0f3460;padding:1rem;border-radius:6px;">{{ creature.actions }}</pre>
+
+    <div class="actions">
+        <a href="{{ url_for('edit', creature_id=creature.id) }}" class="btn">Edit</a>
+        <form action="{{ url_for('delete', creature_id=creature.id) }}" method="post"
+            onsubmit="return confirm('Delete this creature?');">
+            <button type="submit" class="btn danger">Delete</button>
+        </form>
+        <a href="{{ url_for('index') }}" class="btn secondary">Back to list</a>
+    </div>
+</div>
+{% endblock %}

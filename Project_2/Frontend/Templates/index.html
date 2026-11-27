@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}All Creatures – D&amp;D Creatures{% endblock %}
+{% block content %}
+<h1>All Creatures</h1>
+<p><a href="{{ url_for('create') }}" class="btn">+ Add New Creature</a></p>
+{% if creatures %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Size</th>
+            <th>Type</th>
+            <th>AC</th>
+            <th>HP</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in creatures %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td><a href="{{ url_for('detail', creature_id=c.id) }}">{{ c.name }}</a></td>
+            <td>{{ c.size }}</td>
+            <td>{{ c.creature_type }}</td>
+            <td>{{ c.armor_class }}</td>
+            <td>{{ c.hit_points }}</td>
+            <td>
+                <a href="{{ url_for('detail', creature_id=c.id) }}" class="btn secondary">View</a>
+                <a href="{{ url_for('edit', creature_id=c.id) }}" class="btn secondary">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No creatures yet. <a href="{{ url_for('create') }}">Create one</a>.</p>
+{% endif %}
+{% endblock %}
