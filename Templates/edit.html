@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ creature.name }} – D&amp;D Creatures{% endblock %}
+{% block content %}
+<h1>Edit {{ creature.name }}</h1>
+<div class="card">
+    <form method="post">
+        <label>Name *</label>
+        <input type="text" name="name" value="{{ creature.name }}" required>
+
+        <label>Photo URL (optional)</label>
+        <input type="url" name="photo" value="{{ creature.photo or '' }}">
+
+        <div class="form-row">
+            <div>
+                <label>Size *</label>
+                <select name="size" required>
+                    {% for s in ['Tiny','Small','Medium','Large','Huge','Gargantuan'] %}
+                    <option {% if creature.size==s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Creature Type *</label>
+                <input type="text" name="creature_type" value="{{ creature.creature_type }}" required>
+            </div>
+            <div>
+                <label>Armor Class *</label>
+                <input type="number" name="armor_class" value="{{ creature.armor_class }}" min="0" required>
+            </div>
+            <div>
+                <label>Hit Points *</label>
+                <input type="number" name="hit_points" value="{{ creature.hit_points }}" min="1" required>
+            </div>
+        </div>
+
+        <label>Speed *</label>
+        <input type="text" name="speed" value="{{ creature.speed }}" required>
+
+        <p style="margin-top:1rem;color:var(--muted)">Ability Scores</p>
+        <div class="form-row">
+            <div><label>STR</label><input type="number" name="str" value="{{ creature.ability_scores.str }}" min="1"
+                    max="30" required></div>
+            <div><label>DEX</label><input type="number" name="dex" value="{{ creature.ability_scores.dex }}" min="1"
+                    max="30" required></div>
+            <div><label>CON</label><input type="number" name="con" value="{{ creature.ability_scores.con }}" min="1"
+                    max="30" required></div>
+            <div><label>INT</label><input type="number" name="int" value="{{ creature.ability_scores['int'] }}" min="1"
+                    max="30" required></div>
+            <div><label>WIS</label><input type="number" name="wis" value="{{ creature.ability_scores.wis }}" min="1"
+                    max="30" required></div>
+            <div><label>CHA</label><input type="number" name="cha" value="{{ creature.ability_scores.cha }}" min="1"
+                    max="30" required></div>
+        </div>
+
+        <label>Resistances</label>
+        <input type="text" name="resistances" value="{{ creature.resistances or '' }}">
+
+        <label>Vulnerabilities</label>
+        <input type="text" name="vulnerabilities" value="{{ creature.vulnerabilities or '' }}">
+
+        <label>Immunities</label>
+        <input type="text" name="immunities" value="{{ creature.immunities or '' }}">
+
+        <label>Actions *</label>
+        <textarea name="actions" required>{{ creature.actions }}</textarea>
+
+        <div class="actions">
+            <button type="submit" class="btn">Save Changes</button>
+            <a href="{{ url_for('detail', creature_id=creature.id) }}" class="btn secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
